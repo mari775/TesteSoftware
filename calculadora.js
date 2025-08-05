@@ -1,4 +1,7 @@
 function somar(a, b) {
+  if (a == null || b == null) {
+    return NaN;
+  }
   return a + b;
 }
 
@@ -17,5 +20,8 @@ function dividir(a, b) {
   return a / b;
 }
 
-module.exports = { somar, subtrair, multiplicar, dividir };
+function porcentagem(a, b) {
+  return (a * b) / 100;
+}
 
+module.exports = { somar, subtrair, multiplicar, dividir, porcentagem };

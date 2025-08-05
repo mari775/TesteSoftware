@@ -1,4 +1,3 @@
-
 const { somar, subtrair, multiplicar, dividir } = require('./calculadora');
 
 test('deve somar dois números corretamente', () => {
@@ -21,3 +20,18 @@ test('deve lançar erro ao dividir por zero', () => {
   expect(() => dividir(10, 0)).toThrow('Divisor não pode ser zero');
 });
 
+test('deve somar números negativos corretamente', () => {
+  expect(somar(-5, -3)).toBe(-8);
+});
+
+test('deve multiplicar número positivo por negativo', () => {
+  expect(multiplicar(-4, 2)).toBe(-8);
+});
+
+test('deve retornar NaN ao somar null e número', () => {
+  expect(somar(null, 5)).toBeNaN();
+});
+
+test('deve retornar NaN ao somar undefined e número', () => {
+  expect(somar(undefined, 5)).toBeNaN();
+});
